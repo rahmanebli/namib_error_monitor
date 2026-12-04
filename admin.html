@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f6f1">
+  <title>Journal des incidents · Namib</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b25;
+      --muted: #61726b;
+      --paper: #f4f6f1;
+      --card: #fff;
+      --line: #dfe6df;
+      --green: #1f694f;
+      --green-soft: #e8f3ec;
+      --red: #a3372d;
+      --red-soft: #fff0ed;
+      --shadow: 0 18px 50px #1c39230b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+    button, input, select { font: inherit; }
+    button, select, input { border-radius: 10px; }
+    button { min-height: 42px; border: 0; padding: 9px 14px; background: var(--green); color: #fff; font-weight: 700; cursor: pointer; }
+    button:hover { background: #18563f; }
+    button:disabled { opacity: .6; cursor: wait; }
+    button.secondary { background: #edf1ec; color: var(--ink); }
+    button.secondary:hover { background: #e2e9e2; }
+    button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #78b89b; outline-offset: 2px; }
+    input, select { width: 100%; min-height: 44px; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 9px 12px; }
+    main { width: min(1120px, calc(100% - 36px)); margin: 38px auto 72px; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 30px; }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-mark { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 14px; background: var(--green); color: #fff; font-size: 20px; font-weight: 800; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .brand-name { margin: 1px 0 0; font-size: 17px; line-height: 1.25; }
+    .retention { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+    .retention::before { width: 8px; height: 8px; border-radius: 50%; background: #47a77b; content: ""; }
+    h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); letter-spacing: -.045em; line-height: 1.1; }
+    h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+    p { margin: 0; color: var(--muted); }
+    .intro { margin-bottom: 22px; }
+    .intro p { margin-top: 8px; max-width: 680px; }
+    .panel { border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+    .login { width: min(440px, 100%); margin: 74px auto; padding: 28px; }
+    .login p { margin-top: 7px; }
+    .login form { display: grid; gap: 15px; margin-top: 22px; }
+    label { display: grid; gap: 6px; color: var(--muted); font-size: 13px; font-weight: 650; }
+    .notice { min-height: 22px; margin-top: 12px; color: var(--red); font-size: 13px; }
+    .toolbar { display: grid; gap: 14px; padding: 16px; }
+    .filter-grid { display: grid; grid-template-columns: 2fr repeat(4, minmax(120px, 1fr)); gap: 12px; align-items: end; }
+    .toolbar-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .toolbar-actions button { white-space: nowrap; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 24px; }
+    .summary { padding: 16px 18px; }
+    .summary-label { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .summary-value { margin-top: 3px; font-size: 24px; font-weight: 750; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 2px 12px; }
+    .count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .entries { display: grid; gap: 10px; }
+    .event { padding: 18px 20px; transition: border-color .15s ease, transform .15s ease; }
+    .event:hover { border-color: #bdd3c4; transform: translateY(-1px); }
+    .event-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 9px; }
+    .event-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+    .badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 9px; background: var(--red-soft); color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .source { color: var(--muted); font-size: 12px; }
+    time { color: var(--muted); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .component { margin: 0 0 3px; color: var(--green); font: 700 13px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    .message { color: var(--ink); font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
+    .diagnostic { margin-top: 8px; color: #42594e; font-size: 13px; overflow-wrap: anywhere; }
+    .diagnostic strong { color: var(--ink); }
+    .type-badge { background: var(--green-soft); color: var(--green); }
+    .explainer { margin: 22px 2px 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 2px; }
+    .explainer > summary { font-size: 14px; }
+    .explainer-content { max-width: 900px; padding: 14px 0 4px; color: var(--muted); font-size: 13px; }
+    .explainer-content p + p { margin-top: 10px; }
+    .flow-steps { margin: 12px 0; padding-left: 22px; }
+    .flow-steps li { padding: 3px 0; }
+    .type-list { display: grid; gap: 7px; margin: 12px 0; }
+    .type-list strong { color: var(--ink); }
+    .example { border-left: 3px solid var(--green); padding: 10px 12px; background: var(--green-soft); color: var(--ink); }
+    details { margin-top: 12px; border-top: 1px solid #edf0eb; padding-top: 10px; }
+    summary { width: fit-content; color: var(--green); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .context { margin: 10px 0 0; padding: 12px; border-radius: 10px; background: #f5f7f3; color: #40534a; font: 12px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow: auto; }
+    .event-id { margin-top: 8px; color: #78877f; font-size: 11px; overflow-wrap: anywhere; }
+    .empty { padding: 42px 20px; text-align: center; }
+    .empty-icon { display: grid; width: 44px; height: 44px; margin: 0 auto 12px; place-items: center; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 20px; }
+    .empty h3 { margin: 0 0 4px; font-size: 16px; }
+    .empty p { font-size: 13px; }
+    .statusbar { display: flex; justify-content: space-between; gap: 12px; margin: 14px 3px 0; color: var(--muted); font-size: 12px; }
+    .statusbar[data-error="true"] { color: var(--red); }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      main { width: min(100% - 24px, 620px); margin-top: 22px; }
+      .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-search { grid-column: 1 / -1; }
+      .toolbar-actions button { flex: 1; }
+      .masthead { align-items: flex-start; }
+    }
+    @media (max-width: 520px) {
+      .retention { max-width: 110px; text-align: right; }
+      .summary-grid { gap: 8px; }
+      .summary { padding: 12px; }
+      .summary-value { font-size: 20px; }
+      .event { padding: 15px; }
+      .event-top { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .statusbar { flex-direction: column; }
+      .filter-grid { grid-template-columns: 1fr; }
+      .filter-search { grid-column: auto; }
+      .toolbar-actions { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="masthead">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">N</div>
+        <div><div class="eyebrow">Défi Exploitation</div><p class="brand-name">Namib · Centre de suivi</p></div>
+      </div>
+      <div class="retention">Conservation des erreurs : 7 jours</div>
+    </div>
+
+    <section id="login" class="panel login">
+      <div class="eyebrow">Accès équipe</div>
+      <h1 style="font-size:28px;margin-top:5px">Journal des incidents</h1>
+      <p>Connectez-vous pour consulter les erreurs envoyées par Namib.</p>
+      <form id="login-form">
+        <label for="user">Identifiant<input id="user" autocomplete="username" required></label>
+        <label for="password">Mot de passe<input id="password" type="password" autocomplete="current-password" required></label>
+        <button id="login-button" type="submit">Ouvrir le journal</button>
+      </form>
+      <div id="notice" class="notice" role="alert" aria-live="polite"></div>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="intro">
+        <h1>Journal des incidents</h1>
+        <p>Retrouvez les erreurs récentes, identifiez le composant touché et ouvrez leur contexte technique pour préparer le diagnostic.</p>
+      </div>
+
+      <div class="panel toolbar" aria-label="Filtres du journal">
+        <div class="filter-grid">
+        <label class="filter-search" for="filter">Recherche textuelle
+          <input id="filter" type="search" placeholder="Message, composant, source ou détails…" autocomplete="off">
+        </label>
+        <label for="days">Période
+          <select id="days"><option value="1">24 dernières heures</option><option value="3">3 derniers jours</option><option value="7" selected>7 derniers jours</option></select>
+        </label>
+        <label for="type-filter">Type d’erreur
+          <select id="type-filter"><option value="">Tous les types</option></select>
+        </label>
+        <label for="source-filter">Source
+          <select id="source-filter"><option value="">Toutes les sources</option></select>
+        </label>
+        <label for="component-filter">Composant
+          <select id="component-filter"><option value="">Tous les composants</option></select>
+        </label>
+        </div>
+        <div class="toolbar-actions">
+          <button id="clear-filters" type="button" class="secondary">Effacer les filtres</button>
+          <button id="refresh" type="button">Actualiser</button>
+          <button id="logout" type="button" class="secondary">Déconnexion</button>
+        </div>
+      </div>
+
+      <details class="explainer">
+        <summary>Comment les erreurs arrivent et que signifient les types ?</summary>
+        <div class="explainer-content">
+          <p>Namib détecte une erreur dans le navigateur ou son serveur. Le serveur l’ajoute d’abord à son journal local, puis l’envoie au collecteur avec le jeton configuré. Le collecteur l’enregistre ici pour que l’équipe puisse la rechercher.</p>
+          <ol class="flow-steps">
+            <li><strong>Détection :</strong> une action échoue (par exemple une page inexistante renvoie 404).</li>
+            <li><strong>Journal Namib :</strong> <code>logError</code> ajoute date, type, composant, message, diagnostic et contexte dans <code>data/errors.jsonl</code>.</li>
+            <li><strong>Transmission :</strong> avec <code>ERROR_MONITOR_URL</code> et <code>ERROR_MONITOR_TOKEN</code>, Namib envoie l’événement en POST au collecteur.</li>
+            <li><strong>Consultation :</strong> le collecteur l’écrit dans <code>data/events.jsonl</code>; cette page le lit depuis l’API protégée.</li>
+          </ol>
+          <div class="type-list">
+            <div><strong>Navigateur :</strong> exception JavaScript, promesse rejetée ou ressource impossible à charger.</div>
+            <div><strong>API :</strong> configuration absente, réponse en erreur ou échec de l’API d’assistant IA.</div>
+            <div><strong>Serveur web :</strong> chemin introuvable (404) ou fichier statique illisible.</div>
+            <div><strong>Serveur HTTP :</strong> requête réseau mal formée ou interrompue.</div>
+          </div>
+          <p class="example"><strong>Exemple :</strong> ouvrir <code>/fichier-inexistant</code> fait répondre Namib en 404. Le serveur classe l’événement « Serveur web », garde le chemin et le code 404 comme contexte, puis transmet le tout au collecteur. La fiche de l’erreur indique le composant touché et la vérification à faire. Namib n’utilise pas de base SQL, donc il n’y a pas d’erreurs SQL à afficher.</p>
+        </div>
+      </details>
+
+      <div class="summary-grid" aria-label="Résumé de la période">
+        <div class="panel summary"><div class="summary-label">Erreurs affichées</div><div id="summary-count" class="summary-value">0</div></div>
+        <div class="panel summary"><div class="summary-label">Composants touchés</div><div id="summary-components" class="summary-value">0</div></div>
+        <div class="panel summary"><div class="summary-label">Dernière erreur</div><div id="summary-latest" class="summary-value">—</div></div>
+      </div>
+
+      <div class="section-heading"><h2>Événements</h2><span id="count" class="count">0 erreur</span></div>
+      <div id="entries" class="entries" aria-live="polite"></div>
+      <div id="empty" class="panel empty" hidden>
+        <div class="empty-icon" aria-hidden="true">✓</div>
+        <h3>Aucune erreur trouvée</h3>
+        <p>Essayez une autre période ou modifiez votre recherche.</p>
+      </div>
+      <div id="status" class="statusbar" role="status" aria-live="polite"><span></span><span></span></div>
+    </section>
+  </main>
+
+  <script>
+    const login = document.querySelector("#login");
+    const dashboard = document.querySelector("#dashboard");
+    const form = document.querySelector("#login-form");
+    const notice = document.querySelector("#notice");
+    const filter = document.querySelector("#filter");
+    const days = document.querySelector("#days");
+    const typeFilter = document.querySelector("#type-filter");
+    const sourceFilter = document.querySelector("#source-filter");
+    const componentFilter = document.querySelector("#component-filter");
+    const entries = document.querySelector("#entries");
+    const status = document.querySelector("#status");
+    const loginButton = document.querySelector("#login-button");
+    let authorization = "";
+    let debounceTimer;
+    let requestNumber = 0;
+    let allRecords = [];
+
+    function formatDate(value, options = { dateStyle: "medium", timeStyle: "medium" }) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? "Date inconnue" : new Intl.DateTimeFormat("fr-FR", options).format(date);
+    }
+
+    function setStatus(message, error = false) {
+      status.dataset.error = String(error);
+      status.firstElementChild.textContent = message;
+    }
+
+    function errorType(item) {
+      if (item.type) return item.type;
+      const component = String(item.component || "").toLowerCase();
+      if (component.startsWith("navigateur")) return "Navigateur";
+      if (component.startsWith("api")) return "API";
+      if (component.startsWith("serveur-http")) return "Serveur HTTP";
+      if (component.startsWith("serveur-web")) return "Serveur web";
+      return "Application";
+    }
+
+    function diagnosticFor(item) {
+      if (item.diagnostic) return item.diagnostic;
+      const metadata = item.metadata || {};
+      const type = errorType(item);
+      if (type === "Serveur web" && Number(metadata.status) === 404) {
+        return `Le chemin ${metadata.path || "demandé"} n’est pas servi par Namib. Vérifier l’URL ou la route.`;
+      }
+      if (type === "API" && String(item.message || "").includes("OPENAI_API_KEY")) {
+        return "La clé du service IA n’est pas configurée. Définir OPENAI_API_KEY dans l’environnement de Namib.";
+      }
+      if (type === "API" && Number(metadata.status)) {
+        return `L’API ou son fournisseur a répondu avec le statut ${metadata.status}. Vérifier la configuration et la réponse du service.`;
+      }
+      if (type === "Navigateur") return "Une erreur JavaScript, une promesse ou une ressource a échoué dans cette page. Consulter la pile technique si elle est disponible.";
+      if (item.details) return "Une exception a été capturée. Lire la pile technique ci-dessous pour localiser son origine.";
+      return "Aucune cause précise n’a été fournie par Namib. Vérifier le message et le contexte ci-dessous.";
+    }
+
+    function fillOptions(select, label, values) {
+      const selected = select.value;
+      const options = [new Option(label, ""), ...values.map((value) => new Option(value, value))];
+      select.replaceChildren(...options);
+      if (values.includes(selected)) select.value = selected;
+    }
+
+    function populateFilters(records) {
+      fillOptions(typeFilter, "Tous les types", [...new Set(records.map(errorType))].sort((a, b) => a.localeCompare(b, "fr")));
+      fillOptions(sourceFilter, "Toutes les sources", [...new Set(records.map((item) => item.source || "inconnue"))].sort((a, b) => a.localeCompare(b, "fr")));
+      fillOptions(componentFilter, "Tous les composants", [...new Set(records.map((item) => item.component || "inconnu"))].sort((a, b) => a.localeCompare(b, "fr")));
+    }
+
+    async function load() {
+      const currentRequest = ++requestNumber;
+      setStatus("Chargement du journal…");
+      document.querySelector("#refresh").disabled = true;
+      const query = new URLSearchParams({ days: days.value });
+      try {
+        const response = await fetch("/api/events?" + query.toString(), {
+          headers: { Authorization: authorization },
+          cache: "no-store"
+        });
+        if (currentRequest !== requestNumber) return;
+        if (response.status === 401) throw new Error("Identifiant ou mot de passe incorrect.");
+        if (!response.ok) throw new Error("Le journal n’a pas pu être chargé. Réessayez.");
+        const result = await response.json();
+        if (currentRequest !== requestNumber) return;
+        allRecords = Array.isArray(result.entries) ? result.entries : [];
+        populateFilters(allRecords);
+        renderFiltered();
+        login.hidden = true;
+        dashboard.hidden = false;
+        notice.textContent = "";
+        setStatus("Mis à jour à " + formatDate(new Date(), { timeStyle: "medium" }));
+        status.lastElementChild.textContent = "Période : " + (days.value === "1" ? "24 heures" : days.value + " jours");
+      } catch (error) {
+        if (currentRequest !== requestNumber) return;
+        if (authorization && error.message === "Identifiant ou mot de passe incorrect.") {
+          login.hidden = false;
+          dashboard.hidden = true;
+          notice.textContent = error.message;
+        } else if (!authorization) {
+          login.hidden = false;
+          dashboard.hidden = true;
+          notice.textContent = error.message || "Connexion au collecteur impossible.";
+        } else {
+          setStatus(error.message || "Erreur de connexion au collecteur.", true);
+        }
+      } finally {
+        if (currentRequest === requestNumber) document.querySelector("#refresh").disabled = false;
+        loginButton.disabled = false;
+      }
+    }
+
+    function renderFiltered() {
+      const term = filter.value.trim().toLocaleLowerCase("fr");
+      const records = allRecords.filter((item) => {
+        const metadata = item.metadata && typeof item.metadata === "object" ? item.metadata : {};
+        const searchable = [item.source, item.component, errorType(item), item.message, diagnosticFor(item), item.details, JSON.stringify(metadata)].join(" ").toLocaleLowerCase("fr");
+        return searchable.includes(term)
+          && (!typeFilter.value || errorType(item) === typeFilter.value)
+          && (!sourceFilter.value || (item.source || "inconnue") === sourceFilter.value)
+          && (!componentFilter.value || (item.component || "inconnu") === componentFilter.value);
+      });
+      render(records);
+    }
+
+    function render(records) {
+      entries.replaceChildren();
+      const empty = document.querySelector("#empty");
+      empty.hidden = records.length > 0;
+      document.querySelector("#count").textContent = records.length + (records.length > 1 ? " erreurs" : " erreur");
+      document.querySelector("#summary-count").textContent = String(records.length);
+      document.querySelector("#summary-components").textContent = String(new Set(records.map((record) => record.component || "inconnu")).size);
+      document.querySelector("#summary-latest").textContent = records.length ? formatDate(records[0].timestamp, { hour: "2-digit", minute: "2-digit" }) : "—";
+
+      for (const item of records) {
+        const card = document.createElement("article");
+        card.className = "panel event";
+
+        const top = document.createElement("div");
+        top.className = "event-top";
+        const meta = document.createElement("div");
+        meta.className = "event-meta";
+        const level = document.createElement("span");
+        level.className = "badge";
+        level.textContent = (item.level || "error") === "error" ? "Erreur" : item.level;
+        const type = document.createElement("span");
+        type.className = "badge type-badge";
+        type.textContent = errorType(item);
+        const source = document.createElement("span");
+        source.className = "source";
+        source.textContent = "Source : " + (item.source || "inconnue");
+        const time = document.createElement("time");
+        time.dateTime = item.timestamp || "";
+        time.textContent = formatDate(item.timestamp);
+        meta.append(level, type, source);
+        top.append(meta, time);
+
+        const component = document.createElement("p");
+        component.className = "component";
+        component.textContent = item.component || "composant inconnu";
+        const message = document.createElement("p");
+        message.className = "message";
+        message.textContent = item.message || "Aucun message fourni";
+        const diagnostic = document.createElement("p");
+        diagnostic.className = "diagnostic";
+        const diagnosticLabel = document.createElement("strong");
+        diagnosticLabel.textContent = "Cause à vérifier : ";
+        diagnostic.append(diagnosticLabel, document.createTextNode(diagnosticFor(item)));
+        card.append(top, component, message, diagnostic);
+
+        const metadata = item.metadata && typeof item.metadata === "object" ? item.metadata : {};
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "Détails techniques et contexte";
+        const pre = document.createElement("pre");
+        pre.className = "context";
+        const context = [
+          "Type : " + errorType(item),
+          "Composant : " + (item.component || "inconnu"),
+          "Message : " + (item.message || "Aucun message fourni"),
+          "Diagnostic : " + diagnosticFor(item),
+          "Pile technique :\n" + (item.details && String(item.details).trim() ? String(item.details) : "Aucune pile technique fournie pour cette erreur."),
+          "Métadonnées :\n" + (Object.keys(metadata).length ? JSON.stringify(metadata, null, 2) : "Aucune métadonnée technique fournie."),
+          "Reçue par le collecteur : " + formatDate(item.receivedAt)
+        ];
+        pre.textContent = context.join("\n\n");
+        details.append(summary, pre);
+        card.append(details);
+        if (item.id) {
+          const id = document.createElement("div");
+          id.className = "event-id";
+          id.textContent = "Référence : " + item.id;
+          card.append(id);
+        }
+        entries.append(card);
+      }
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const credentials = document.querySelector("#user").value + ":" + document.querySelector("#password").value;
+      authorization = "Basic " + btoa(unescape(encodeURIComponent(credentials)));
+      loginButton.disabled = true;
+      load();
+    });
+    document.querySelector("#refresh").addEventListener("click", load);
+    document.querySelector("#clear-filters").addEventListener("click", () => {
+      filter.value = "";
+      days.value = "7";
+      typeFilter.value = "";
+      sourceFilter.value = "";
+      componentFilter.value = "";
+      load();
+    });
+    document.querySelector("#logout").addEventListener("click", () => {
+      requestNumber++;
+      authorization = "";
+      entries.replaceChildren();
+      form.reset();
+      filter.value = "";
+      days.value = "7";
+      typeFilter.value = "";
+      sourceFilter.value = "";
+      componentFilter.value = "";
+      allRecords = [];
+      notice.textContent = "";
+      login.hidden = false;
+      dashboard.hidden = true;
+    });
+    filter.addEventListener("input", () => {
+      window.clearTimeout(debounceTimer);
+      debounceTimer = window.setTimeout(() => { if (authorization) renderFiltered(); }, 150);
+    });
+    typeFilter.addEventListener("change", renderFiltered);
+    sourceFilter.addEventListener("change", renderFiltered);
+    componentFilter.addEventListener("change", renderFiltered);
+    days.addEventListener("change", () => { if (authorization) load(); });
+  </script>
+</body>
+</html>
